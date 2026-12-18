@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Previously calculated routes and their details.">
+    <title>GPS Route Finder · History</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-body" data-page="history">
+
+    <header class="topbar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-icon">📍</span>
+            <span>GPS Route Finder</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="mainNav">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="route.html" class="nav-link">Find Route</a>
+            <a href="history.html" class="nav-link active">History</a>
+            <span class="nav-user" id="navUser">admin</span>
+            <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="page">
+
+        <div class="page-title">
+            <span class="eyebrow">Records</span>
+            <h1>Route history</h1>
+            <p>Private to <strong id="historyOwner">your account</strong> · other users have separate history.</p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-head history-tools">
+                <div class="search-box">
+                    <input type="search" id="historySearch" placeholder="Search source or destination…">
+                </div>
+                <div class="toolbar">
+                    <span class="count-chip" id="historyCount">0 routes</span>
+                    <button class="btn btn-outline btn-sm" id="clearHistory">Clear all</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Route</th>
+                            <th>Distance</th>
+                            <th>Time</th>
+                            <th>Algorithm</th>
+                            <th>Searched</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+            </div>
+
+            <div id="historyEmpty" class="empty-state" hidden>
+                <div class="empty-icon">🧭</div>
+                <h3>No routes yet</h3>
+                <p>Routes you calculate will appear here automatically.</p>
+                <a href="route.html" class="btn btn-primary">Find your first route</a>
+            </div>
+        </section>
+
+        <footer class="page-footer">GPS Route Finder · DSA Mini Project</footer>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

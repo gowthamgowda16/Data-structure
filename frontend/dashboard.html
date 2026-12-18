@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GPS Route Finder dashboard.">
+    <title>GPS Route Finder · Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-body" data-page="dashboard">
+
+    <header class="topbar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-icon">📍</span>
+            <span>GPS Route Finder</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="mainNav">
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="route.html" class="nav-link">Find Route</a>
+            <a href="history.html" class="nav-link">History</a>
+            <span class="nav-user" id="navUser">admin</span>
+            <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="page">
+
+        <section class="hero">
+            <div>
+                <span class="eyebrow">Overview</span>
+                <h1>Welcome back, <span id="welcomeUser">admin</span></h1>
+                <p>Find the shortest and most efficient route using graph-based algorithms.</p>
+            </div>
+            <a href="route.html" class="btn btn-primary">🔍 Find a route</a>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-label">Routes searched</span>
+                <strong class="stat-value" id="statRoutes">0</strong>
+                <span class="stat-hint" id="statRoutesHint">No searches yet</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Cities (nodes)</span>
+                <strong class="stat-value" id="statNodes">0</strong>
+                <span class="stat-hint">Locations in the graph</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Roads (edges)</span>
+                <strong class="stat-value" id="statEdges">0</strong>
+                <span class="stat-hint">Weighted connections</span>
+            </article>
+        </section>
+
+        <section class="dashboard-cards">
+            <article class="dashboard-card">
+                <div class="card-icon">🗺️</div>
+                <h2>Find Route</h2>
+                <p>Enter your source and destination to find the best route between two cities.</p>
+                <a href="route.html" class="btn btn-primary btn-block">Find Route</a>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="card-icon">📊</div>
+                <h2>Route History</h2>
+                <p>View previously searched routes together with distance and travel time.</p>
+                <a href="history.html" class="btn btn-outline btn-block">View History</a>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Network health monitor</h2>
+                <span class="algo-badge">Tarjan's DFS</span>
+            </div>
+            <div id="networkPanel"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Recent searches <span class="muted" id="recentOwner"></span></h2>
+                <a href="history.html" class="link">View all</a>
+            </div>
+            <div id="recentList" class="recent-list"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head"><h2>How the system works</h2></div>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <h3>Select locations</h3>
+                    <p>Choose your source and destination city.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <h3>Build graph</h3>
+                    <p>Locations become nodes, roads become weighted edges.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <h3>Shortest path</h3>
+                    <p>Dijkstra's algorithm computes the optimal route.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">4</span>
+                    <h3>Display route</h3>
+                    <p>The path, distance and map are shown to the user.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page-footer">GPS Route Finder · DSA Mini Project</footer>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

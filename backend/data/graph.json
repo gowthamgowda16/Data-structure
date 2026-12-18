@@ -1,0 +1,25 @@
+{
+  "locations": {
+    "Bangalore": { "lat": 12.97, "lng": 77.59 },
+    "Chitradurga": { "lat": 14.24, "lng": 76.40 },
+    "Hassan": { "lat": 13.00, "lng": 76.10 },
+    "Kolar": { "lat": 13.14, "lng": 78.13 },
+    "Kunigal": { "lat": 13.09, "lng": 77.35 },
+    "Mandya": { "lat": 12.52, "lng": 76.90 },
+    "Mysore": { "lat": 12.30, "lng": 76.65 },
+    "Tumkur": { "lat": 13.34, "lng": 77.10 }
+  },
+  "edges": [
+    ["Bangalore", "Tumkur", 70],
+    ["Bangalore", "Kolar", 68],
+    ["Bangalore", "Mandya", 100],
+    ["Bangalore", "Mysore", 145],
+    ["Bangalore", "Hassan", 185],
+    ["Tumkur", "Kunigal", 45],
+    ["Tumkur", "Chitradurga", 120],
+    ["Kunigal", "Hassan", 100],
+    ["Hassan", "Mysore", 120],
+    ["Mandya", "Mysore", 45],
+    ["Chitradurga", "Hassan", 170]
+  ]
+}

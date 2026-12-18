@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find the shortest route between two cities with Dijkstra's algorithm.">
+    <title>GPS Route Finder · Find Route</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📍</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-body" data-page="route">
+
+    <header class="topbar">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-icon">📍</span>
+            <span>GPS Route Finder</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="mainNav">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="route.html" class="nav-link active">Find Route</a>
+            <a href="history.html" class="nav-link">History</a>
+            <span class="nav-user" id="navUser">admin</span>
+            <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <main class="page">
+
+        <div class="page-title">
+            <span class="eyebrow">Planner</span>
+            <h1>Find your route</h1>
+            <p>Enter your source and destination to calculate the shortest path.</p>
+        </div>
+
+        <div class="route-grid">
+
+            <section class="panel route-form">
+                <div class="panel-head"><h2>Route details</h2></div>
+
+                <form id="routeForm" novalidate>
+                    <div class="field">
+                        <label for="source">Source location</label>
+                        <select id="source" required>
+                            <option value="">Select source</option>
+                        </select>
+                        <p class="field-hint">The locate button below picks the nearest mapped city as your source.</p>
+                    </div>
+
+                    <div class="swap-row">
+                        <span class="swap-line"></span>
+                        <button type="button" class="btn btn-outline btn-sm" id="swapBtn" title="Swap source and destination">⇅ Swap</button>
+                        <span class="swap-line"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="destination">Destination</label>
+                        <select id="destination" required>
+                            <option value="">Select destination</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="travelProfile">Travel profile</label>
+                        <select id="travelProfile">
+                            <option value="car">Car · 55 km/h</option>
+                            <option value="ev">EV · 55 km/h</option>
+                            <option value="bus">Bus · 40 km/h</option>
+                            <option value="cycle">Cycle · 20 km/h</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">🔍 Find shortest route</button>
+                    <button type="button" class="btn btn-outline btn-block locate-btn" id="locateBtn">Use my current location</button>
+                    <p class="privacy-note">Routes and preferences are saved privately to <strong id="routePrivacyUser">your account</strong>.</p>
+                </form>
+            </section>
+
+            <section class="panel route-result">
+                <div class="panel-head">
+                    <h2>Route result</h2>
+                    <span class="algo-badge" id="resultAlgo">Dijkstra</span>
+                </div>
+                <div id="routeOutput"></div>
+            </section>
+
+        </div>
+
+        <section class="panel detour-lab">
+            <div class="panel-head">
+                <h2>🚧 Detour Lab <span class="muted">· what-if road closures</span></h2>
+                <div class="toolbar">
+                    <span class="count-chip" id="closureCount">All roads open</span>
+                    <button type="button" class="btn btn-outline btn-sm" id="resetClosures">♻ Reopen all</button>
+                </div>
+            </div>
+            <div class="road-list" id="roadList"></div>
+        </section>
+
+        <footer class="page-footer">GPS Route Finder · DSA Mini Project</footer>
+    </main>
+
+    <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
